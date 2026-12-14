@@ -5,13 +5,15 @@
 
 ---
 
-## Links & Media (Update Placeholders Before Final Submission)
+## Live Links & Submission Artifacts
 
 | Resource | Link |
 |---|---|
-| **Kaggle Public Notebook** | [Kaggle Notebook — PQC Visual Tutorial](https://www.kaggle.com/code/KAGGLE_USERNAME/pqc-visual-tutorial) *(placeholder)* |
-| **YouTube Demo Video (≤ 3 min)** | [YouTube Walkthrough](https://youtu.be/YOUTUBE_VIDEO_ID) *(placeholder)* |
+| **Primary Public Kaggle Notebook (Full 6-Act Tutorial)** | [Kaggle Notebook — Full 6-Act PQC Visual Tutorial (`notebook575c827110`)](https://www.kaggle.com/code/pragadeeshr25bce5702/notebook575c827110) |
+| **Interactive Web App (Vercel)** | [quantum-learnathon-nvp-webapp.vercel.app](https://quantum-learnathon-nvp-webapp.vercel.app/) |
+| **Public YouTube Walkthrough (≤ 3 min)** | [YouTube Walkthrough](https://www.youtube.com/watch?v=jwMBkMNy-_k) |
 | **GitHub Repository** | [mainvishnuhoon/Quantum-learnathon-NVP](https://github.com/mainvishnuhoon/Quantum-learnathon-NVP) |
+| **Secondary Kaggle Verification Notebook** | [Kaggle Static-Viewer Smoke-Test Notebook (`notebook518803c606`)](https://www.kaggle.com/code/pragadeeshr25bce5702/notebook518803c606?scriptVersionId=382651722) *(lightweight Kaggle static-viewer verification / smoke-test)* |
 | **Google Colab** | [Open PQC_Visual_Tutorial.ipynb in Colab](https://colab.research.google.com/github/mainvishnuhoon/Quantum-learnathon-NVP/blob/main/PQC_Visual_Tutorial.ipynb) |
 
 ---

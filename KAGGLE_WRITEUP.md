@@ -14,7 +14,7 @@ Exact `560x280` px PNG (`#05060f` dark theme contrasting Shor's QFT spike vs. a 
 
 ## 5. Media Gallery
 - Screenshots: Act 0 Bloch Sphere, Act 1 Phase Wheel, Act 2 3D Lattice SVP, Act 4 QFT Showdown.
-- Public YouTube Demo (`<= 3:00` min): `https://youtu.be/<VIDEO_ID>`
+- Public YouTube Walkthrough (`<= 3:00` min): https://www.youtube.com/watch?v=jwMBkMNy-_k
 
 ## 6. Project Description
 
@@ -34,8 +34,9 @@ Before any equations appear, **Act 0** gives newcomers an interactive **1-qubit 
 Built with core Qiskit `Statevector`, client-side 60fps `go.Figure` sliders, and inline vanilla JS (zero `qiskit-aer`, zero `go.FigureWidget`, `<20s` boot), verified by `pytest`.
 
 ## 7. Required Links & Final State
-- **Public Kaggle Notebook:** `https://www.kaggle.com/code/<USERNAME>/<NOTEBOOK_SLUG>`
-- **Public GitHub Repo:** `https://github.com/mainvishnuhoon/Quantum-learnathon-NVP`
+- **Primary Public Kaggle Notebook (Full 6-Act Tutorial):** https://www.kaggle.com/code/pragadeeshr25bce5702/notebook575c827110
+- **Secondary Kaggle Smoke-Test / Verification Notebook:** https://www.kaggle.com/code/pragadeeshr25bce5702/notebook518803c606?scriptVersionId=382651722
+- **Interactive Web App (Vercel):** https://quantum-learnathon-nvp-webapp.vercel.app/
+- **GitHub Repository:** https://github.com/mainvishnuhoon/Quantum-learnathon-NVP
+- **Public YouTube Walkthrough:** https://www.youtube.com/watch?v=jwMBkMNy-_k
 - **Final Check:** Verify incognito links and click **Submit** (not Draft).
-
-<!-- Word count check: 438 words total across all 7 fields (303 words in Section 6 Project Description); 470 words including this comment (strictly <= 500). Strip this comment before pasting. -->
