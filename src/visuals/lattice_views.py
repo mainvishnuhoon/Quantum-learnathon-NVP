@@ -135,7 +135,7 @@ def build_2d_lattice_scrambler_figure(
         specs=[[{"type": "xy"}, {"type": "indicator"}]],
         subplot_titles=(
             "2D Lattice Geometry: Unimodular Skew vs. Babai CVP",
-            "Hadamard Orthogonality Gauge",
+            "",
         ),
         horizontal_spacing=0.07,
     )
@@ -148,6 +148,7 @@ def build_2d_lattice_scrambler_figure(
             mode="markers",
             name="Lattice Points (Invariant)",
             marker={"size": 6, "color": "rgba(148, 163, 184, 0.45)"},
+            showlegend=False,
             hovertemplate="Lattice (%{x:.1f}, %{y:.1f})<extra></extra>",
         ),
         row=1,
@@ -160,6 +161,7 @@ def build_2d_lattice_scrambler_figure(
             mode="lines",
             name=f"SVP Sphere (λ₁ = {lam1:.2f})",
             line={"color": PALETTE["amber"], "width": 1.6, "dash": "dot"},
+            showlegend=False,
             hoverinfo="skip",
         ),
         row=1,
@@ -223,6 +225,7 @@ def build_2d_lattice_scrambler_figure(
                 fillcolor=poly_fill,
                 line={"color": poly_line, "width": 1.6},
                 name=f"Fundamental Area = {snap['det']:.0f}",
+                showlegend=False,
                 hovertemplate=f"Invariant Area |det(B)| = {snap['det']:.0f}<extra></extra>",
             ),
             go.Scatter(
@@ -259,20 +262,21 @@ def build_2d_lattice_scrambler_figure(
                 mode="lines",
                 line={"color": PALETTE["emerald"], "width": 1.6, "dash": "dot"},
                 name="True CVP Gap",
+                showlegend=False,
                 hoverinfo="skip",
             ),
             go.Indicator(
                 mode="gauge+number",
                 value=h_val,
-                number={"valueformat": ".3f", "font": {"color": PALETTE["text"], "size": 34}},
+                number={"valueformat": ".3f", "font": {"color": PALETTE["text"], "size": 32}},
                 title={
                     "text": (
                         f"s = {snap['s']} | {'GOOD BASIS' if is_good else 'BAD BASIS'}<br>"
-                        f"<span style='font-size:12px;color:{babai_color}'>"
-                        f"Babai CVP: {'SUCCEEDED' if snap['succeeded'] else 'FAILED'} "
-                        f"(dist {snap['babai_dist']:.2f} vs {true_dist:.2f})</span>"
+                        f"<span style='font-size:11px;color:{babai_color}'>"
+                        f"Babai: {'SUCCEEDED' if snap['succeeded'] else 'FAILED'} "
+                        f"({snap['babai_dist']:.2f} vs {true_dist:.2f})</span>"
                     ),
-                    "font": {"size": 13, "color": PALETTE["text"]},
+                    "font": {"size": 12, "color": PALETTE["text"]},
                 },
                 gauge={
                     "axis": {"range": [0.0, 1.0], "tickcolor": PALETTE["muted"]},
@@ -290,7 +294,7 @@ def build_2d_lattice_scrambler_figure(
                         "value": snap["h_good"],
                     },
                 },
-                domain={"x": [0.73, 0.99], "y": [0.18, 0.82]},
+                domain={"x": [0.70, 0.99], "y": [0.12, 0.76]},
             ),
         ]
 
@@ -327,25 +331,28 @@ def build_2d_lattice_scrambler_figure(
     apply_quantum_dark_theme(
         fig,
         title="Act 2 — Unimodular Basis Scrambler: Invariant Area vs. Babai CVP Collapse",
-        height=540,
+        height=620,
     )
-    fig.update_xaxes(range=[-16, 16], title_text="x₁", zeroline=True, row=1, col=1)
-    fig.update_yaxes(range=[-16, 16], title_text="x₂", scaleanchor="x", scaleratio=1, zeroline=True, row=1, col=1)
+    fig.update_xaxes(range=[-16, 16], autorange=False, title_text="x₁", zeroline=True, row=1, col=1)
+    fig.update_yaxes(range=[-16, 16], autorange=False, title_text="x₂", scaleanchor="x", scaleratio=1, zeroline=True, row=1, col=1)
 
     fig.update_layout(
-        margin={"l": 56, "r": 24, "t": 78, "b": 100},
-        legend={"orientation": "h", "y": 1.02, "x": 0.0, "yanchor": "bottom"},
+        margin={"l": 64, "r": 36, "t": 122, "b": 190},
+        legend={"orientation": "h", "y": -0.48, "x": 0.5, "xanchor": "center", "yanchor": "top"},
         updatemenus=[
             {
                 "type": "buttons",
-                "direction": "left",
+                "direction": "right",
+                "active": -1,
                 "x": 0.0,
-                "y": -0.16,
+                "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
+                "pad": {"r": 8, "t": 4},
                 "buttons": [
                     {
                         "label": "▶ Scramble",
@@ -373,13 +380,15 @@ def build_2d_lattice_scrambler_figure(
         sliders=[
             {
                 "active": 0,
-                "x": 0.18,
-                "len": 0.80,
-                "y": -0.13,
+                "x": 0.26,
+                "len": 0.74,
+                "y": -0.18,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "pad": {"t": 8, "b": 8},
+                "ticklen": 4,
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(148, 163, 184, 0.24)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "Unimodular Scramble Level: ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -476,7 +485,7 @@ def build_3d_svp_lattice_figure(scramble_level: int = 2) -> go.Figure:
             z=pts[:, 2].tolist(),
             mode="markers",
             name=f"3D Lattice ({len(pts)} pts ≤ 343)",
-            marker={"size": 3.2, "color": PALETTE["muted"], "opacity": 0.58},
+            marker={"size": 4.0, "color": PALETTE["muted"], "opacity": 0.72},
             hovertemplate="v = (%{x:.1f}, %{y:.1f}, %{z:.1f})<extra></extra>",
         )
     )
@@ -485,7 +494,7 @@ def build_3d_svp_lattice_figure(scramble_level: int = 2) -> go.Figure:
             x=sx,
             y=sy,
             z=sz,
-            opacity=0.22,
+            opacity=0.18,
             showscale=False,
             colorscale=[[0.0, PALETTE["amber"]], [1.0, PALETTE["violet"]]],
             name=f"SVP Sphere (λ₁ = {lam1:.2f})",
@@ -534,27 +543,36 @@ def build_3d_svp_lattice_figure(scramble_level: int = 2) -> go.Figure:
     apply_quantum_dark_theme(
         fig,
         title=f"Act 2 — Rotatable 3D Lattice & SVP Sphere (det = {abs(sc_3d['det_good']):.0f}, ≤ 343 pts)",
-        height=560,
+        height=600,
     )
     fig.update_layout(
+        margin={"l": 16, "r": 16, "t": 102, "b": 34},
+        legend={"x": 0.99, "y": 0.98, "xanchor": "right", "yanchor": "top"},
         scene={
+            "domain": {"x": [0.0, 0.98], "y": [0.06, 0.92]},
             "aspectmode": "data",
             "xaxis_title": "x₁",
             "yaxis_title": "x₂",
             "zaxis_title": "x₃",
-            "camera": {"eye": {"x": 1.45, "y": 1.35, "z": 1.1}},
+            "camera": {
+                "eye": {"x": 1.35, "y": 1.35, "z": 0.95},
+                "center": {"x": 0.0, "y": 0.0, "z": -0.02},
+            },
         },
         updatemenus=[
             {
                 "type": "buttons",
                 "direction": "right",
+                "active": -1,
                 "x": 0.02,
-                "y": 1.03,
+                "y": 1.01,
                 "xanchor": "left",
                 "yanchor": "bottom",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
+                "pad": {"r": 8, "t": 4},
                 "buttons": buttons,
             }
         ],
@@ -598,6 +616,7 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
             mode="markers",
             name="Lattice Points",
             marker={"size": 5, "color": "rgba(148, 163, 184, 0.42)"},
+            showlegend=False,
             hoverinfo="skip",
         ),
         row=1,
@@ -643,6 +662,7 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 fillcolor=fill_col,
                 line={"color": v_color, "width": 1.6},
                 name=f"Step {st['step_idx']}: {st['action']}",
+                showlegend=False,
             ),
             go.Scatter(
                 x=[0.0, float(b2d[0, 0])],
@@ -669,6 +689,7 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 textfont={"color": PALETTE["text"], "size": 10},
                 marker={"size": 13, "color": v_color, "line": {"color": "#ffffff", "width": 1.5}},
                 name="Active Step",
+                showlegend=False,
             ),
         ]
 
@@ -698,27 +719,30 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
     apply_quantum_dark_theme(
         fig,
         title=f"Act 2 — LLL Basis Reduction Walkthrough (H: {lll_result['hadamard_initial']:.3f} → {lll_result['hadamard_final']:.3f})",
-        height=520,
+        height=620,
     )
-    fig.update_xaxes(range=[-18, 18], title_text="x₁", row=1, col=1)
-    fig.update_yaxes(range=[-18, 18], title_text="x₂", scaleanchor="x", scaleratio=1, row=1, col=1)
+    fig.update_xaxes(range=[-18, 18], autorange=False, title_text="x₁", row=1, col=1)
+    fig.update_yaxes(range=[-18, 18], autorange=False, title_text="x₂", scaleanchor="x", scaleratio=1, row=1, col=1)
     fig.update_xaxes(title_text="LLL Step", dtick=1, row=1, col=2)
-    fig.update_yaxes(range=[0.0, 1.08], title_text="Hadamard Ratio", row=1, col=2)
+    fig.update_yaxes(range=[0.0, 1.08], autorange=False, title_text="Hadamard Ratio", row=1, col=2)
 
     fig.update_layout(
-        margin={"l": 56, "r": 24, "t": 76, "b": 100},
-        legend={"orientation": "h", "y": 1.02, "x": 0.0, "yanchor": "bottom"},
+        margin={"l": 64, "r": 36, "t": 122, "b": 190},
+        legend={"orientation": "h", "y": -0.48, "x": 0.5, "xanchor": "center", "yanchor": "top"},
         updatemenus=[
             {
                 "type": "buttons",
-                "direction": "left",
+                "direction": "right",
+                "active": -1,
                 "x": 0.0,
-                "y": -0.17,
+                "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
+                "pad": {"r": 8, "t": 4},
                 "buttons": [
                     {
                         "label": "▶ Run LLL",
@@ -746,13 +770,15 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
         sliders=[
             {
                 "active": 0,
-                "x": 0.18,
-                "len": 0.80,
-                "y": -0.14,
+                "x": 0.26,
+                "len": 0.74,
+                "y": -0.18,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "pad": {"t": 8, "b": 8},
+                "ticklen": 4,
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(148, 163, 184, 0.24)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "LLL Snapshot: ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -825,13 +851,17 @@ def build_dimension_escalation_figure(esc_data: dict) -> go.Figure:
             PALETTE["rose"] if d <= 64 else (PALETTE["violet"] if d == 768 else PALETTE["cyan"])
             for d in m_dims
         ]
+        m_pos = [
+            "top right" if d == 2 else ("bottom right" if d in {3, 512} else ("top left" if d == 768 else "bottom left"))
+            for d in m_dims
+        ]
         fig.add_trace(
             go.Scatter(
                 x=m_dims,
                 y=m_qbits,
                 mode="markers+text",
                 text=m_labels,
-                textposition=["top right" if d < 512 else "top left" for d in m_dims],
+                textposition=m_pos,
                 textfont={"color": PALETTE["text"], "size": 11},
                 marker={"size": 11, "color": m_colors, "symbol": "diamond", "line": {"color": "#ffffff", "width": 1}},
                 name="Key Milestones",
@@ -842,10 +872,14 @@ def build_dimension_escalation_figure(esc_data: dict) -> go.Figure:
     apply_quantum_dark_theme(
         fig,
         title="Act 2 — Why 2D/3D Toy Lattices Break vs. ML-KEM-768 (d = 768, ~2²⁰³ Quantum Ops)",
-        height=490,
+        height=540,
     )
-    fig.update_xaxes(title_text="Lattice Dimension (d)", range=[-20, int(dims.max()) + 40])
-    fig.update_yaxes(title_text="Attack Complexity (log₂ Operations)", range=[0, max(float(classical_ops.max()), 310.0)])
+    fig.update_layout(
+        margin={"l": 68, "r": 40, "t": 96, "b": 84},
+        legend={"orientation": "h", "y": -0.20, "x": 0.5, "xanchor": "center", "yanchor": "top"},
+    )
+    fig.update_xaxes(title_text="Lattice Dimension (d)", range=[-30, int(dims.max()) + 60])
+    fig.update_yaxes(title_text="Attack Complexity (log₂ Operations)", range=[-18, max(float(classical_ops.max()), 310.0) + 18])
     return fig
 
 

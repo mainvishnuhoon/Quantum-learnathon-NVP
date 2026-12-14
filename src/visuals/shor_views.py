@@ -58,11 +58,12 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             x=sx,
             y=sy,
             z=sz,
-            opacity=0.14,
+            opacity=0.09,
             showscale=False,
             colorscale=[[0.0, PALETTE["cyan"]], [1.0, PALETTE["violet"]]],
             name="Bloch Sphere",
             hoverinfo="skip",
+            showlegend=False,
         ),
         row=1,
         col=1,
@@ -88,7 +89,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             y=wy,
             z=wz,
             mode="lines",
-            line={"color": "rgba(148, 163, 184, 0.32)", "width": 1.6},
+            line={"color": "rgba(148, 163, 184, 0.24)", "width": 1.5},
             name="Bloch Wireframe",
             hoverinfo="skip",
             showlegend=False,
@@ -104,7 +105,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             y=[0.0, 0.0, None, -1.2, 1.2, None, 0.0, 0.0],
             z=[0.0, 0.0, None, 0.0, 0.0, None, -1.2, 1.2],
             mode="lines",
-            line={"color": PALETTE["grid"], "width": 2.5},
+            line={"color": "rgba(148, 163, 184, 0.35)", "width": 2.4},
             name="Axes",
             hoverinfo="skip",
             showlegend=False,
@@ -141,9 +142,10 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             y=bloch_xyz[:, 1].tolist(),
             z=bloch_xyz[:, 2].tolist(),
             mode="lines",
-            line={"color": "rgba(34, 211, 238, 0.45)", "width": 3},
+            line={"color": "rgba(34, 211, 238, 0.55)", "width": 3.5},
             name="Phase Trail",
             hoverinfo="skip",
+            showlegend=False,
         ),
         row=1,
         col=1,
@@ -172,8 +174,8 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
                 y=[0.0, float(xyz[1])],
                 z=[0.0, float(xyz[2])],
                 mode="lines+markers",
-                line={"color": vec_color, "width": 8},
-                marker={"size": [4, 10], "color": [PALETTE["text"], PALETTE["amber"]]},
+                line={"color": vec_color, "width": 9},
+                marker={"size": [4, 11], "color": [PALETTE["text"], PALETTE["amber"]]},
                 name="Qubit State |ψ(φ)⟩",
                 hovertemplate=(
                     f"φ = {phi:.2f} rad ({np.degrees(phi):.0f}°)<br>"
@@ -188,6 +190,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
                 textfont={"color": PALETTE["text"], "size": 12},
                 marker={"color": [PALETTE["cyan"], PALETTE["violet"]], "line": {"color": "#ffffff", "width": 0.6}},
                 name="Interference Readout",
+                showlegend=False,
                 hovertemplate="%{x}: %{y:.4f}<extra></extra>",
             ),
         ]
@@ -200,19 +203,19 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
     apply_quantum_dark_theme(
         fig,
         title=f"Act 0 — 30-Second Quantum Primer: Superposition & Phase Interference ({engine_tag})",
-        height=540,
+        height=620,
     )
-    fig.update_yaxes(title_text="Measurement Probability", range=[0.0, 1.15], row=1, col=2)
+    fig.update_yaxes(title_text="Measurement Probability", range=[0.0, 1.16], row=1, col=2)
     fig.update_layout(
         scene={
             "aspectmode": "cube",
             "xaxis": {"range": [-1.25, 1.25], "title": "X (|±⟩)"},
             "yaxis": {"range": [-1.25, 1.25], "title": "Y (|±i⟩)"},
             "zaxis": {"range": [-1.25, 1.25], "title": "Z (|0⟩/|1⟩)"},
-            "camera": {"eye": {"x": 1.45, "y": 1.35, "z": 0.95}},
+            "camera": {"eye": {"x": 1.15, "y": 1.10, "z": 0.76}},
         },
-        margin={"l": 40, "r": 28, "t": 100, "b": 105},
-        legend={"orientation": "h", "y": -0.30, "x": 0.0, "yanchor": "top"},
+        margin={"l": 56, "r": 36, "t": 128, "b": 190},
+        legend={"orientation": "h", "y": -0.48, "x": 0.5, "xanchor": "center", "yanchor": "top"},
     )
 
     base_annotations = list(fig.layout.annotations)
@@ -229,16 +232,16 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             msg, col = "PARTIAL PHASE → Balanced Quantum Interference", PALETTE["amber"]
         return {
             "x": 0.5,
-            "y": 1.12,
+            "y": 1.08,
             "xref": "paper",
             "yref": "paper",
             "xanchor": "center",
             "yanchor": "bottom",
             "showarrow": False,
-            "bgcolor": PALETTE["bg_panel"],
+            "bgcolor": "#0a0f1f",
             "bordercolor": col,
             "borderwidth": 1,
-            "borderpad": 5,
+            "borderpad": 6,
             "font": {"color": PALETTE["text"], "size": 11},
             "text": f"<b style='color:{col}'>{msg}</b>  |  φ = {phi:.2f} rad ({deg:.0f}°)  ·  P(0)={p0*100:.0f}% / P(1)={p1*100:.0f}%",
         }
@@ -274,17 +277,20 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
         updatemenus=[
             {
                 "type": "buttons",
-                "direction": "left",
+                "direction": "right",
+                "active": -1,
                 "x": 0.0,
-                "y": -0.17,
+                "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
+                "pad": {"r": 8, "t": 4},
                 "buttons": [
                     {
-                        "label": "▶ Spin Phase φ",
+                        "label": "▶ Spin Phase",
                         "method": "animate",
                         "args": [
                             None,
@@ -309,13 +315,15 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
         sliders=[
             {
                 "active": 0,
-                "x": 0.18,
-                "len": 0.80,
-                "y": -0.14,
+                "x": 0.26,
+                "len": 0.74,
+                "y": -0.18,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "pad": {"t": 8, "b": 8},
+                "ticklen": 4,
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(148, 163, 184, 0.24)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "Phase Angle φ = ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -397,7 +405,7 @@ def build_shor_phase_wheel_figure(
             "Complex Unit-Circle Phase Wheel (e^(2πi·x·k/M))",
             f"{n_count}-Qubit Qiskit QFT Spectrum |ψ(k)|²",
         ),
-        vertical_spacing=0.14,
+        vertical_spacing=0.17,
         horizontal_spacing=0.09,
     )
 
@@ -484,6 +492,7 @@ def build_shor_phase_wheel_figure(
                 line={"color": res_col, "width": 2.4, "dash": "dash"},
                 marker={"size": [0, 9], "color": res_col},
                 name="Active k",
+                showlegend=False,
                 hovertemplate=f"k = {k_val}<br>P(k) = {p_k:.4f}<extra></extra>",
             ),
             go.Scatter(
@@ -493,6 +502,7 @@ def build_shor_phase_wheel_figure(
                 line={"color": "rgba(168, 85, 247, 0.50)", "width": 1.4},
                 marker={"size": [0, 6, 0] * max_phasors, "color": PALETTE["violet"]},
                 name="Phasors e^(2πi·x·k/M)",
+                showlegend=False,
                 hoverinfo="skip",
             ),
             go.Scatter(
@@ -518,7 +528,7 @@ def build_shor_phase_wheel_figure(
     apply_quantum_dark_theme(
         fig,
         title=f"Act 1 — Shor's Quantum Period Finding: Phase Wheel Resonance (N={N}, a={a}, r={true_r})",
-        height=600,
+        height=720,
     )
     fig.update_xaxes(title_text="x", row=1, col=1)
     fig.update_yaxes(title_text="aˣ mod N", row=1, col=1)
@@ -551,16 +561,16 @@ def build_shor_phase_wheel_figure(
             lbl, col = "DESTRUCTIVE CANCELLATION — Phasors Cancel to Zero", PALETTE["rose"]
         return {
             "x": 0.5,
-            "y": 1.11,
+            "y": 1.12,
             "xref": "paper",
             "yref": "paper",
             "xanchor": "center",
             "yanchor": "bottom",
             "showarrow": False,
-            "bgcolor": PALETTE["bg_panel"],
+            "bgcolor": "#0a0f1f",
             "bordercolor": col,
             "borderwidth": 1,
-            "borderpad": 5,
+            "borderpad": 6,
             "font": {"color": PALETTE["text"], "size": 11},
             "text": f"<b style='color:{col}'>{lbl}</b>  |  k = {k_val} / {M}  ·  |z̄| = {align:.3f}  ·  QFT P(k) = {p_k:.4f}",
         }
@@ -593,19 +603,22 @@ def build_shor_phase_wheel_figure(
     fig.frames = frames
     fig.update_layout(
         annotations=base_annotations + [_status_annotation(init_idx)],
-        margin={"l": 56, "r": 24, "t": 110, "b": 112},
-        legend={"orientation": "h", "y": -0.32, "x": 0.0, "yanchor": "top"},
+        margin={"l": 64, "r": 36, "t": 126, "b": 215},
+        legend={"orientation": "h", "y": -0.47, "x": 0.5, "xanchor": "center", "yanchor": "top"},
         updatemenus=[
             {
                 "type": "buttons",
-                "direction": "left",
+                "direction": "right",
+                "active": -1,
                 "x": 0.0,
-                "y": -0.17,
+                "y": -0.14,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
+                "pad": {"r": 8, "t": 4},
                 "buttons": [
                     {
                         "label": "▶ Sweep k",
@@ -649,13 +662,15 @@ def build_shor_phase_wheel_figure(
         sliders=[
             {
                 "active": init_pos,
-                "x": 0.42,
-                "len": 0.56,
-                "y": -0.14,
+                "x": 0.0,
+                "len": 1.0,
+                "y": -0.25,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": PALETTE["bg_panel"],
-                "bordercolor": PALETTE["grid"],
+                "pad": {"t": 8, "b": 8},
+                "ticklen": 4,
+                "bgcolor": "#0f172a",
+                "bordercolor": "rgba(148, 163, 184, 0.24)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "QFT Frequency k = ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,

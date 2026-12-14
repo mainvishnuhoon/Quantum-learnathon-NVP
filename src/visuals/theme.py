@@ -20,48 +20,105 @@ PALETTE: dict[str, str] = {
     "emerald": "#10b981",        # Verified PQC Safe / Decryption Success
 }
 
+_GRID_RGBA = "rgba(148, 163, 184, 0.10)"
+_ZERO_RGBA = "rgba(148, 163, 184, 0.24)"
+_LINE_RGBA = "rgba(148, 163, 184, 0.20)"
+
+PLOTLY_DARK_CSS: str = """<style>
+.js-plotly-plot .updatemenu-button rect,
+.js-plotly-plot .updatemenu-item-rect {
+  fill: #0f172a !important;
+  stroke: rgba(34, 211, 238, 0.45) !important;
+  stroke-width: 1px !important;
+  rx: 6px;
+  ry: 6px;
+}
+.js-plotly-plot .updatemenu-button:hover rect,
+.js-plotly-plot .updatemenu-button:hover .updatemenu-item-rect {
+  fill: #1e293b !important;
+  stroke: #22d3ee !important;
+}
+.js-plotly-plot .updatemenu-button text,
+.js-plotly-plot .updatemenu-item-text {
+  fill: #f1f5f9 !important;
+  font-weight: 600 !important;
+}
+.js-plotly-plot .slider-rail-rect {
+  fill: #1e293b !important;
+  stroke: rgba(148, 163, 184, 0.28) !important;
+  rx: 4px;
+  ry: 4px;
+}
+.js-plotly-plot .slider-grip-rect {
+  fill: #22d3ee !important;
+  stroke: #05060f !important;
+  rx: 6px;
+  ry: 6px;
+}
+.js-plotly-plot .modebar {
+  background: transparent !important;
+}
+.js-plotly-plot .modebar:hover {
+  background: rgba(10, 15, 31, 0.85) !important;
+  border-radius: 8px;
+}
+</style>"""
+
 
 def apply_quantum_dark_theme(fig: go.Figure, title: str = "", height: int = 520) -> go.Figure:
     """Applies plotly_dark + #05060f canvas, clean margins, and unified fonts on a standard go.Figure."""
     layout_updates: dict = {
         "template": "plotly_dark",
         "paper_bgcolor": PALETTE["bg_canvas"],
-        "plot_bgcolor": PALETTE["bg_card"],
+        "plot_bgcolor": "#080c1c",
         "height": height,
         "font": {
             "family": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             "color": PALETTE["text"],
             "size": 12,
         },
-        "margin": {"l": 56, "r": 32, "t": 68 if title else 40, "b": 56},
+        "margin": {"l": 64, "r": 40, "t": 96 if title else 48, "b": 64},
         "hoverlabel": {
-            "bgcolor": PALETTE["bg_panel"],
+            "bgcolor": "#0f172a",
             "bordercolor": PALETTE["cyan"],
             "font": {"color": PALETTE["text"], "size": 12},
         },
         "legend": {
-            "bgcolor": "rgba(11, 14, 30, 0.78)",
-            "bordercolor": PALETTE["grid"],
+            "bgcolor": "rgba(10, 15, 31, 0.86)",
+            "bordercolor": "rgba(148, 163, 184, 0.18)",
             "borderwidth": 1,
             "font": {"color": PALETTE["text"], "size": 11},
+        },
+        "modebar": {
+            "bgcolor": "rgba(0, 0, 0, 0)",
+            "color": "rgba(148, 163, 184, 0.45)",
+            "activecolor": PALETTE["cyan"],
         },
     }
     if title:
         layout_updates["title"] = {
             "text": title,
             "x": 0.02,
+            "y": 0.97,
             "xanchor": "left",
+            "yanchor": "top",
             "font": {"color": PALETTE["text"], "size": 16},
         }
 
     fig.update_layout(**layout_updates)
 
+    if fig.layout.annotations:
+        for ann in fig.layout.annotations:
+            txt = getattr(ann, "text", "") or ""
+            if "<b" not in txt and "<span" not in txt:
+                ann.font = {"color": "#cbd5e1", "size": 12}
+
     axis_style = {
-        "gridcolor": PALETTE["grid"],
-        "zerolinecolor": PALETTE["grid"],
-        "linecolor": PALETTE["grid"],
-        "tickfont": {"color": PALETTE["muted"]},
-        "title_font": {"color": PALETTE["text"]},
+        "gridcolor": _GRID_RGBA,
+        "zerolinecolor": _ZERO_RGBA,
+        "linecolor": _LINE_RGBA,
+        "tickfont": {"color": PALETTE["muted"], "size": 11},
+        "title_font": {"color": PALETTE["text"], "size": 12},
     }
     fig.update_xaxes(**axis_style)
     fig.update_yaxes(**axis_style)
@@ -75,9 +132,9 @@ def apply_quantum_dark_theme(fig: go.Figure, title: str = "", height: int = 520)
 
     if scene_keys:
         scene_axis = {
-            "backgroundcolor": PALETTE["bg_card"],
-            "gridcolor": PALETTE["grid"],
-            "zerolinecolor": PALETTE["grid"],
+            "backgroundcolor": "rgba(10, 15, 31, 0.88)",
+            "gridcolor": "rgba(148, 163, 184, 0.12)",
+            "zerolinecolor": "rgba(148, 163, 184, 0.24)",
             "showbackground": True,
             "tickfont": {"color": PALETTE["muted"], "size": 10},
             "title_font": {"color": PALETTE["text"], "size": 11},
@@ -98,7 +155,7 @@ def apply_quantum_dark_theme(fig: go.Figure, title: str = "", height: int = 520)
 
 
 def render_plotly(fig: go.Figure) -> HTML:
-    """Returns IPython.display.HTML(fig.to_html(full_html=False, include_plotlyjs='cdn', config={...}))."""
+    """Returns IPython.display.HTML(PLOTLY_DARK_CSS + fig.to_html(full_html=False, include_plotlyjs='cdn', config={...}))."""
     html_str = fig.to_html(
         full_html=False,
         include_plotlyjs="cdn",
@@ -108,4 +165,4 @@ def render_plotly(fig: go.Figure) -> HTML:
             "displayModeBar": True,
         },
     )
-    return HTML(html_str)
+    return HTML(PLOTLY_DARK_CSS + html_str)
