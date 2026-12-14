@@ -189,6 +189,8 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
                 mode="markers",
                 name="Bit Noise Δⱼ",
                 marker={"size": 5.8, "color": colors, "opacity": 0.90},
+                xaxis="x",
+                yaxis="y",
                 hovertemplate="Bit %{x}<br>Δ = %{y:.0f}<extra></extra>",
             ),
             go.Scatter(
@@ -198,6 +200,8 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
                 name="Active σ",
                 line={"color": PALETTE["cyan"], "width": 2.2, "dash": "dash"},
                 showlegend=False,
+                xaxis="x2",
+                yaxis="y2",
                 hoverinfo="skip",
             ),
             go.Scatter(
@@ -211,6 +215,8 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
                     "line": {"color": "#ffffff", "width": 1.6},
                 },
                 showlegend=False,
+                xaxis="x2",
+                yaxis="y2",
             ),
         ]
 
@@ -866,6 +872,8 @@ def build_qft_showdown_figure(showdown_data: dict) -> go.Figure:
                 y=lwe_probs[idx].tolist(),
                 name="LWE QFT |ψ(k)|²",
                 marker={"color": bar_col, "line": {"width": 0}},
+                xaxis="x2",
+                yaxis="y2",
                 hovertemplate="k = %{x}<br>P(k) = %{y:.4f}<extra></extra>",
             )
         ]

@@ -155,10 +155,11 @@ def apply_quantum_dark_theme(fig: go.Figure, title: str = "", height: int = 520)
 
 
 def render_plotly(fig: go.Figure) -> HTML:
-    """Returns IPython.display.HTML(PLOTLY_DARK_CSS + fig.to_html(full_html=False, include_plotlyjs='cdn', config={...}))."""
+    """Returns IPython.display.HTML(PLOTLY_DARK_CSS + fig.to_html(full_html=False, include_plotlyjs='cdn', auto_play=False, config={...}))."""
     html_str = fig.to_html(
         full_html=False,
         include_plotlyjs="cdn",
+        auto_play=False,
         config={
             "responsive": True,
             "displaylogo": False,
