@@ -89,7 +89,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             y=wy,
             z=wz,
             mode="lines",
-            line={"color": "rgba(148, 163, 184, 0.24)", "width": 1.5},
+            line={"color": "rgba(255, 255, 255, 0.14)", "width": 1.3},
             name="Bloch Wireframe",
             hoverinfo="skip",
             showlegend=False,
@@ -105,7 +105,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             y=[0.0, 0.0, None, -1.2, 1.2, None, 0.0, 0.0],
             z=[0.0, 0.0, None, 0.0, 0.0, None, -1.2, 1.2],
             mode="lines",
-            line={"color": "rgba(148, 163, 184, 0.35)", "width": 2.4},
+            line={"color": "rgba(255, 255, 255, 0.24)", "width": 2.0},
             name="Axes",
             hoverinfo="skip",
             showlegend=False,
@@ -122,7 +122,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             z=[1.0, -1.0, 0.0, 0.0, 0.0],
             mode="markers+text",
             text=["|0⟩", "|1⟩", "|+⟩", "|−⟩", "|+i⟩"],
-            textposition=["top center", "bottom center", "middle right", "middle left", "middle right"],
+            textposition=["top center", "bottom center", "bottom right", "middle left", "middle right"],
             textfont={"color": PALETTE["text"], "size": 12},
             marker={
                 "size": 5,
@@ -142,7 +142,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             y=bloch_xyz[:, 1].tolist(),
             z=bloch_xyz[:, 2].tolist(),
             mode="lines",
-            line={"color": "rgba(34, 211, 238, 0.55)", "width": 3.5},
+            line={"color": "rgba(91, 164, 245, 0.50)", "width": 3.0},
             name="Phase Trail",
             hoverinfo="skip",
             showlegend=False,
@@ -151,16 +151,27 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
         col=1,
     )
 
-    # Reference 50/50 line on interference subplot
-    fig.add_hline(
+    # Reference 50/50 line on interference subplot (explicit shape/annotation for cross-version Plotly 3D+2D compatibility)
+    fig.add_shape(
+        type="line",
+        x0=0,
+        x1=1,
+        xref="x domain",
+        y0=0.5,
+        y1=0.5,
+        yref="y",
+        line={"color": PALETTE["muted"], "dash": "dot", "width": 1.5},
+    )
+    fig.add_annotation(
+        x=1,
+        xref="x domain",
+        xanchor="right",
         y=0.5,
-        line_dash="dot",
-        line_color=PALETTE["muted"],
-        annotation_text="50% Superposition Baseline",
-        annotation_position="top right",
-        annotation_font={"color": PALETTE["muted"], "size": 10},
-        row=1,
-        col=2,
+        yref="y",
+        yanchor="bottom",
+        text="50% Superposition Baseline",
+        showarrow=False,
+        font={"color": PALETTE["muted"], "size": 10},
     )
 
     def _dynamic_traces(idx: int) -> list[go.BaseTraceType]:
@@ -241,7 +252,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
             "xanchor": "center",
             "yanchor": "bottom",
             "showarrow": False,
-            "bgcolor": "#0a0f1f",
+            "bgcolor": PALETTE["bg_card"],
             "bordercolor": col,
             "borderwidth": 1,
             "borderpad": 6,
@@ -286,8 +297,8 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
                 "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -325,8 +336,8 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
                 "yanchor": "top",
                 "pad": {"t": 8, "b": 8},
                 "ticklen": 4,
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(148, 163, 184, 0.24)",
+                "bgcolor": PALETTE["bg_panel"],
+                "bordercolor": "rgba(255, 255, 255, 0.14)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "Phase Angle φ = ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -408,7 +419,7 @@ def build_shor_phase_wheel_figure(
             "Complex Unit-Circle Phase Wheel (e^(2πi·x·k/M))",
             f"{n_count}-Qubit Qiskit QFT Spectrum |ψ(k)|²",
         ),
-        vertical_spacing=0.17,
+        vertical_spacing=0.22,
         horizontal_spacing=0.09,
     )
 
@@ -471,7 +482,7 @@ def build_shor_phase_wheel_figure(
         col=2,
     )
 
-    qft_ymax = float(max(qft_probs.max(), 0.05) * 1.18)
+    qft_ymax = float(max(qft_probs.max(), 0.05) * 1.24)
     max_phasors = min(32, phasors.shape[1])
 
     def _dynamic_traces(idx: int) -> list[go.BaseTraceType]:
@@ -504,7 +515,7 @@ def build_shor_phase_wheel_figure(
                 x=px_list,
                 y=py_list,
                 mode="lines+markers",
-                line={"color": "rgba(168, 85, 247, 0.50)", "width": 1.4},
+                line={"color": "rgba(139, 156, 244, 0.45)", "width": 1.4},
                 marker={"size": [0, 6, 0] * max_phasors, "color": PALETTE["violet"]},
                 name="Phasors e^(2πi·x·k/M)",
                 showlegend=False,
@@ -576,7 +587,7 @@ def build_shor_phase_wheel_figure(
             "xanchor": "center",
             "yanchor": "bottom",
             "showarrow": False,
-            "bgcolor": "#0a0f1f",
+            "bgcolor": PALETTE["bg_card"],
             "bordercolor": col,
             "borderwidth": 1,
             "borderpad": 6,
@@ -623,8 +634,8 @@ def build_shor_phase_wheel_figure(
                 "y": -0.14,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -678,8 +689,8 @@ def build_shor_phase_wheel_figure(
                 "yanchor": "top",
                 "pad": {"t": 8, "b": 8},
                 "ticklen": 4,
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(148, 163, 184, 0.24)",
+                "bgcolor": PALETTE["bg_panel"],
+                "bordercolor": "rgba(255, 255, 255, 0.14)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "QFT Frequency k = ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
