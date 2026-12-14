@@ -1,0 +1,7 @@
+numpy
+scipy
+plotly
+ipywidgets
+nbformat
+pytest
+qiskit
