@@ -177,6 +177,7 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
                 line={"color": vec_color, "width": 9},
                 marker={"size": [4, 11], "color": [PALETTE["text"], PALETTE["amber"]]},
                 name="Qubit State |ψ(φ)⟩",
+                scene="scene",
                 hovertemplate=(
                     f"φ = {phi:.2f} rad ({np.degrees(phi):.0f}°)<br>"
                     f"Bloch = ({xyz[0]:.2f}, {xyz[1]:.2f}, {xyz[2]:.2f})<extra></extra>"
@@ -191,6 +192,8 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
                 marker={"color": [PALETTE["cyan"], PALETTE["violet"]], "line": {"color": "#ffffff", "width": 0.6}},
                 name="Interference Readout",
                 showlegend=False,
+                xaxis="x",
+                yaxis="y",
                 hovertemplate="%{x}: %{y:.4f}<extra></extra>",
             ),
         ]
@@ -493,6 +496,8 @@ def build_shor_phase_wheel_figure(
                 marker={"size": [0, 9], "color": res_col},
                 name="Active k",
                 showlegend=False,
+                xaxis="x3",
+                yaxis="y3",
                 hovertemplate=f"k = {k_val}<br>P(k) = {p_k:.4f}<extra></extra>",
             ),
             go.Scatter(
@@ -503,6 +508,8 @@ def build_shor_phase_wheel_figure(
                 marker={"size": [0, 6, 0] * max_phasors, "color": PALETTE["violet"]},
                 name="Phasors e^(2πi·x·k/M)",
                 showlegend=False,
+                xaxis="x2",
+                yaxis="y2",
                 hoverinfo="skip",
             ),
             go.Scatter(
@@ -515,6 +522,8 @@ def build_shor_phase_wheel_figure(
                 line={"color": res_col, "width": 4.2},
                 marker={"size": [5, 11], "symbol": ["circle", "star"], "color": res_col},
                 name="Mean Resultant z̄(k)",
+                xaxis="x2",
+                yaxis="y2",
                 hovertemplate=f"k = {k_val}<br>Alignment |z̄| = {align:.3f}<extra></extra>",
             ),
         ]

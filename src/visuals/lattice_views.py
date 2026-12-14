@@ -226,6 +226,8 @@ def build_2d_lattice_scrambler_figure(
                 line={"color": poly_line, "width": 1.6},
                 name=f"Fundamental Area = {snap['det']:.0f}",
                 showlegend=False,
+                xaxis="x",
+                yaxis="y",
                 hovertemplate=f"Invariant Area |det(B)| = {snap['det']:.0f}<extra></extra>",
             ),
             go.Scatter(
@@ -235,6 +237,8 @@ def build_2d_lattice_scrambler_figure(
                 line={"color": PALETTE["cyan"], "width": 3.2},
                 marker={"size": [4, 9], "color": PALETTE["cyan"]},
                 name="Basis b₁",
+                xaxis="x",
+                yaxis="y",
             ),
             go.Scatter(
                 x=[0.0, float(b[1, 0])],
@@ -243,6 +247,8 @@ def build_2d_lattice_scrambler_figure(
                 line={"color": PALETTE["violet"], "width": 3.2},
                 marker={"size": [4, 9], "color": PALETTE["violet"]},
                 name="Basis b₂",
+                xaxis="x",
+                yaxis="y",
             ),
             go.Scatter(
                 x=[float(target_vec[0]), float(babai_pt[0])],
@@ -251,6 +257,8 @@ def build_2d_lattice_scrambler_figure(
                 line={"color": babai_color, "width": 2.6, "dash": babai_dash},
                 marker={"size": [6, 11], "symbol": ["circle", "x"], "color": babai_color},
                 name="Babai CVP Guess",
+                xaxis="x",
+                yaxis="y",
                 hovertemplate=(
                     f"Babai ({babai_pt[0]:.1f}, {babai_pt[1]:.1f})<br>"
                     f"Dist: {snap['babai_dist']:.2f} (True: {true_dist:.2f})<extra></extra>"
@@ -263,6 +271,8 @@ def build_2d_lattice_scrambler_figure(
                 line={"color": PALETTE["emerald"], "width": 1.6, "dash": "dot"},
                 name="True CVP Gap",
                 showlegend=False,
+                xaxis="x",
+                yaxis="y",
                 hoverinfo="skip",
             ),
             go.Indicator(
@@ -663,6 +673,8 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 line={"color": v_color, "width": 1.6},
                 name=f"Step {st['step_idx']}: {st['action']}",
                 showlegend=False,
+                xaxis="x",
+                yaxis="y",
             ),
             go.Scatter(
                 x=[0.0, float(b2d[0, 0])],
@@ -671,6 +683,8 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 line={"color": PALETTE["cyan"], "width": 3.2},
                 marker={"size": [4, 9], "color": PALETTE["cyan"]},
                 name="b₁",
+                xaxis="x",
+                yaxis="y",
             ),
             go.Scatter(
                 x=[0.0, float(b2d[1, 0])],
@@ -679,6 +693,8 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 line={"color": PALETTE["amber"], "width": 3.2},
                 marker={"size": [4, 9], "color": PALETTE["amber"]},
                 name="b₂",
+                xaxis="x",
+                yaxis="y",
             ),
             go.Scatter(
                 x=[int(st["step_idx"])],
@@ -690,6 +706,8 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 marker={"size": 13, "color": v_color, "line": {"color": "#ffffff", "width": 1.5}},
                 name="Active Step",
                 showlegend=False,
+                xaxis="x2",
+                yaxis="y2",
             ),
         ]
 
