@@ -151,16 +151,27 @@ def build_bloch_sphere_figure(bloch_sweep: dict) -> go.Figure:
         col=1,
     )
 
-    # Reference 50/50 line on interference subplot
-    fig.add_hline(
+    # Reference 50/50 line on interference subplot (explicit shape/annotation for cross-version Plotly 3D+2D compatibility)
+    fig.add_shape(
+        type="line",
+        x0=0,
+        x1=1,
+        xref="x domain",
+        y0=0.5,
+        y1=0.5,
+        yref="y",
+        line={"color": PALETTE["muted"], "dash": "dot", "width": 1.5},
+    )
+    fig.add_annotation(
+        x=1,
+        xref="x domain",
+        xanchor="right",
         y=0.5,
-        line_dash="dot",
-        line_color=PALETTE["muted"],
-        annotation_text="50% Superposition Baseline",
-        annotation_position="top right",
-        annotation_font={"color": PALETTE["muted"], "size": 10},
-        row=1,
-        col=2,
+        yref="y",
+        yanchor="bottom",
+        text="50% Superposition Baseline",
+        showarrow=False,
+        font={"color": PALETTE["muted"], "size": 10},
     )
 
     def _dynamic_traces(idx: int) -> list[go.BaseTraceType]:
