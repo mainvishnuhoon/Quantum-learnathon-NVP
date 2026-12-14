@@ -64,7 +64,7 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
     fig.add_hrect(
         y0=-quarter_q,
         y1=quarter_q,
-        fillcolor="rgba(16, 185, 129, 0.08)",
+        fillcolor="rgba(63, 185, 80, 0.07)",
         line_width=0,
         row=1,
         col=1,
@@ -97,7 +97,7 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
     fig.add_vrect(
         x0=-0.6,
         x1=0.35,
-        fillcolor="rgba(244, 63, 94, 0.12)",
+        fillcolor="rgba(229, 83, 75, 0.10)",
         line_width=0,
         row=1,
         col=2,
@@ -105,7 +105,7 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
     fig.add_vrect(
         x0=0.45,
         x1=3.6,
-        fillcolor="rgba(16, 185, 129, 0.12)",
+        fillcolor="rgba(63, 185, 80, 0.10)",
         line_width=0,
         row=1,
         col=2,
@@ -113,7 +113,7 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
     fig.add_vrect(
         x0=4.5,
         x1=sigma_max + 0.8,
-        fillcolor="rgba(245, 158, 11, 0.08)",
+        fillcolor="rgba(224, 168, 59, 0.08)",
         line_width=0,
         row=1,
         col=2,
@@ -250,7 +250,7 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
             "xanchor": "center",
             "yanchor": "bottom",
             "showarrow": False,
-            "bgcolor": "#0a0f1f",
+            "bgcolor": PALETTE["bg_card"],
             "bordercolor": zone_col,
             "borderwidth": 1,
             "borderpad": 6,
@@ -301,8 +301,8 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
                 "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -340,8 +340,8 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
                 "yanchor": "top",
                 "pad": {"t": 8, "b": 8},
                 "ticklen": 4,
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(148, 163, 184, 0.24)",
+                "bgcolor": PALETTE["bg_panel"],
+                "bordercolor": "rgba(255, 255, 255, 0.14)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "Noise σ = ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -353,9 +353,9 @@ def build_lwe_noise_zones_figure(sweep_data: dict) -> go.Figure:
 
 def build_mini_kyber_encryptor_html(sweep_data: dict | None = None) -> HTML:
     """
-    Flagship dark-space "Intrino TwinX Quantum Telemetry Console":
+    Precision Industrial Quantum Telemetry Console (Act 3):
     Self-contained IIFE-scoped inline vanilla JS Toy-LWE (F_97) Mini-Kyber Encryptor
-    with 3-zone color range slider, active preset pills, progress bars, and F_97 Gaussian Elim attacker.
+    with 3-segment noise ruler, hairline column dividers, tabular monospace readouts, and F_97 Gaussian Elim attacker.
     """
     default_msg = DEFAULT_ALERT_MSG
     if sweep_data and sweep_data.get("demos"):
@@ -363,123 +363,125 @@ def build_mini_kyber_encryptor_html(sweep_data: dict | None = None) -> HTML:
     escaped_msg = html_lib.escape(default_msg, quote=True)
 
     html_block = f"""
-<div id="kyber-act3-root" style="position:relative;overflow:hidden;background:#0a0f1f;border:1px solid rgba(148,163,184,0.18);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,0.55);color:{PALETTE['text']};font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1020px;margin:12px auto;">
+<div id="kyber-act3-root" style="background:{PALETTE['bg_card']};border:1px solid rgba(255,255,255,0.09);border-radius:6px;color:{PALETTE['text']};font-family:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;max-width:1020px;margin:12px auto;overflow:hidden;">
   <style>
     #kyber-act3-root * {{ box-sizing: border-box; }}
-    #kyber-act3-root .ka3-accent {{ height:3px;width:100%;background:linear-gradient(90deg,{PALETTE['cyan']},{PALETTE['violet']},{PALETTE['fuchsia']}); }}
-    #kyber-act3-root .ka3-body {{ padding:20px 22px 18px 22px; }}
-    #kyber-act3-root .ka3-header {{ display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px; }}
-    #kyber-act3-root .ka3-eyebrow {{ font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:{PALETTE['cyan']};margin-bottom:4px; }}
-    #kyber-act3-root .ka3-title {{ font-size:18px;font-weight:700;color:{PALETTE['text']};margin:0;letter-spacing:-0.01em; }}
+    #kyber-act3-root .ka3-header {{ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.09); }}
+    #kyber-act3-root .ka3-title {{ font-size:16px;font-weight:600;color:{PALETTE['text']};margin:0;letter-spacing:-0.01em; }}
     #kyber-act3-root .ka3-sub {{ font-size:12px;color:{PALETTE['muted']};margin:3px 0 0 0; }}
-    #kyber-act3-root .ka3-badge {{ padding:7px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.04em;border:1px solid transparent;white-space:nowrap; }}
+    #kyber-act3-root .ka3-badge {{ font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.04em;border:1px solid transparent;white-space:nowrap; }}
 
-    #kyber-act3-root .ka3-controls {{ background:#05060f;border:1px solid rgba(148,163,184,0.15);border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:center;margin-bottom:16px; }}
-    @media (max-width:740px) {{ #kyber-act3-root .ka3-controls, #kyber-act3-root .ka3-grid {{ grid-template-columns:1fr !important; }} }}
+    #kyber-act3-root .ka3-controls {{ background:{PALETTE['bg_canvas']};border-bottom:1px solid rgba(255,255,255,0.09);display:grid;grid-template-columns:1fr 1.25fr;align-items:stretch; }}
+    #kyber-act3-root .ka3-ctrl-col {{ padding:16px 20px; }}
+    #kyber-act3-root .ka3-ctrl-col:first-child {{ border-right:1px solid rgba(255,255,255,0.09); }}
+    @media (max-width:740px) {{
+      #kyber-act3-root .ka3-controls, #kyber-act3-root .ka3-grid {{ grid-template-columns:1fr !important; }}
+      #kyber-act3-root .ka3-ctrl-col:first-child {{ border-right:none;border-bottom:1px solid rgba(255,255,255,0.09); }}
+      #kyber-act3-root .ka3-card {{ border-right:none !important;border-bottom:1px solid rgba(255,255,255,0.09); }}
+      #kyber-act3-root .ka3-card:last-child {{ border-bottom:none; }}
+    }}
     #kyber-act3-root label {{ font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:{PALETTE['muted']};display:block;margin-bottom:7px; }}
-    #kyber-act3-root input[type="text"] {{ width:100%;background:#0a0f1f;color:{PALETTE['text']};border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;outline:none;transition:border-color .15s; }}
+    #kyber-act3-root input[type="text"] {{ width:100%;background:{PALETTE['bg_card']};color:{PALETTE['text']};border:1px solid rgba(255,255,255,0.14);border-radius:4px;padding:8px 10px;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:500;outline:none; }}
     #kyber-act3-root input[type="text"]:focus {{ border-color:{PALETTE['cyan']}; }}
 
-    #kyber-act3-root .ka3-pills {{ display:flex;flex-wrap:wrap;gap:8px;margin-top:10px; }}
-    #kyber-act3-root .ka3-pill {{ background:#0f172a;color:{PALETTE['muted']};border:1px solid rgba(148,163,184,0.22);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s ease; }}
-    #kyber-act3-root .ka3-pill:hover {{ color:{PALETTE['text']};border-color:rgba(148,163,184,0.45); }}
-    #kyber-act3-root .ka3-pill.ka3-pill-active-rose {{ background:rgba(244,63,94,0.18);color:{PALETTE['rose']};border-color:{PALETTE['rose']};box-shadow:0 0 12px rgba(244,63,94,0.25); }}
-    #kyber-act3-root .ka3-pill.ka3-pill-active-emerald {{ background:rgba(16,185,129,0.18);color:{PALETTE['emerald']};border-color:{PALETTE['emerald']};box-shadow:0 0 12px rgba(16,185,129,0.25); }}
-    #kyber-act3-root .ka3-pill.ka3-pill-active-amber {{ background:rgba(245,158,11,0.18);color:{PALETTE['amber']};border-color:{PALETTE['amber']};box-shadow:0 0 12px rgba(245,158,11,0.25); }}
+    #kyber-act3-root .ka3-pills {{ display:flex;flex-wrap:wrap;gap:6px;margin-top:10px; }}
+    #kyber-act3-root .ka3-pill {{ background:{PALETTE['bg_panel']};color:{PALETTE['muted']};border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:5px 10px;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;cursor:pointer; }}
+    #kyber-act3-root .ka3-pill:hover {{ color:{PALETTE['text']};border-color:rgba(255,255,255,0.28); }}
+    #kyber-act3-root .ka3-pill.ka3-pill-active-rose {{ background:rgba(229,83,75,0.14);color:{PALETTE['rose']};border-color:{PALETTE['rose']}; }}
+    #kyber-act3-root .ka3-pill.ka3-pill-active-emerald {{ background:rgba(63,185,80,0.14);color:{PALETTE['emerald']};border-color:{PALETTE['emerald']}; }}
+    #kyber-act3-root .ka3-pill.ka3-pill-active-amber {{ background:rgba(224,168,59,0.14);color:{PALETTE['amber']};border-color:{PALETTE['amber']}; }}
 
-    #kyber-act3-root .ka3-slider-row {{ display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px; }}
-    #kyber-act3-root input[type="range"] {{ -webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;outline:none;cursor:pointer;background:linear-gradient(90deg,{PALETTE['rose']} 0%,{PALETTE['rose']} 4%,{PALETTE['emerald']} 4%,{PALETTE['emerald']} 35%,{PALETTE['amber']} 35%,{PALETTE['amber']} 100%);border:1px solid rgba(148,163,184,0.25); }}
-    #kyber-act3-root input[type="range"]::-webkit-slider-thumb {{ -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#f8fafc;border:3px solid {PALETTE['cyan']};box-shadow:0 0 12px rgba(34,211,238,0.7);cursor:pointer; }}
-    #kyber-act3-root input[type="range"]::-moz-range-thumb {{ width:20px;height:20px;border-radius:50%;background:#f8fafc;border:3px solid {PALETTE['cyan']};box-shadow:0 0 12px rgba(34,211,238,0.7);cursor:pointer; }}
-    #kyber-act3-root .ka3-zone-ticks {{ display:flex;justify-content:space-between;font-size:10px;color:{PALETTE['muted']};margin-top:5px; }}
+    #kyber-act3-root .ka3-slider-row {{ display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px; }}
+    #kyber-act3-root .ka3-num {{ font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums; }}
+    #kyber-act3-root input[type="range"] {{ -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:2px;outline:none;cursor:pointer;background:linear-gradient(90deg,{PALETTE['rose']} 0%,{PALETTE['rose']} 4%,{PALETTE['emerald']} 4%,{PALETTE['emerald']} 35%,{PALETTE['amber']} 35%,{PALETTE['amber']} 100%); }}
+    #kyber-act3-root input[type="range"]::-webkit-slider-thumb {{ -webkit-appearance:none;appearance:none;width:12px;height:20px;border-radius:2px;background:{PALETTE['text']};border:1px solid {PALETTE['bg_canvas']};cursor:pointer; }}
+    #kyber-act3-root input[type="range"]::-moz-range-thumb {{ width:12px;height:20px;border-radius:2px;background:{PALETTE['text']};border:1px solid {PALETTE['bg_canvas']};cursor:pointer; }}
+    #kyber-act3-root .ka3-zone-ticks {{ display:flex;justify-content:space-between;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;color:{PALETTE['muted']};margin-top:6px; }}
 
-    #kyber-act3-root .ka3-grid {{ display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px; }}
-    #kyber-act3-root .ka3-card {{ background:#05060f;border:1px solid rgba(148,163,184,0.18);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px; }}
-    #kyber-act3-root .ka3-card-top {{ display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em; }}
-    #kyber-act3-root .ka3-payload {{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:700;word-break:break-all;min-height:36px;padding:8px 10px;background:#0a0f1f;border-radius:8px;border:1px solid rgba(148,163,184,0.14);display:flex;align-items:center; }}
-    #kyber-act3-root .ka3-bar-bg {{ width:100%;height:7px;background:#0f172a;border-radius:999px;overflow:hidden;border:1px solid rgba(148,163,184,0.12); }}
-    #kyber-act3-root .ka3-bar-fill {{ height:100%;border-radius:999px;transition:width .2s ease, background-color .2s ease; }}
-    #kyber-act3-root .ka3-meta {{ font-size:11px;color:{PALETTE['muted']}; }}
+    #kyber-act3-root .ka3-grid {{ display:grid;grid-template-columns:repeat(3,1fr);background:{PALETTE['bg_card']}; }}
+    #kyber-act3-root .ka3-card {{ padding:16px 20px;display:flex;flex-direction:column;gap:8px;border-right:1px solid rgba(255,255,255,0.09); }}
+    #kyber-act3-root .ka3-card:last-child {{ border-right:none; }}
+    #kyber-act3-root .ka3-card-top {{ display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em; }}
+    #kyber-act3-root .ka3-payload {{ font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:500;word-break:break-all;min-height:36px;padding:8px 10px;background:{PALETTE['bg_canvas']};border-radius:4px;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center; }}
+    #kyber-act3-root .ka3-bar-bg {{ width:100%;height:4px;background:{PALETTE['bg_canvas']};border-radius:2px;overflow:hidden; }}
+    #kyber-act3-root .ka3-bar-fill {{ height:100%;border-radius:2px;transition:width .18s ease, background-color .18s ease; }}
+    #kyber-act3-root .ka3-meta {{ font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:11px;color:{PALETTE['muted']}; }}
 
-    #kyber-act3-root .ka3-footer {{ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:{PALETTE['muted']};background:#05060f;border:1px solid rgba(148,163,184,0.15);border-radius:10px;padding:10px 14px; }}
+    #kyber-act3-root .ka3-footer {{ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:{PALETTE['muted']};background:{PALETTE['bg_canvas']};border-top:1px solid rgba(255,255,255,0.09);padding:10px 20px; }}
   </style>
 
-  <div class="ka3-accent"></div>
-  <div class="ka3-body">
-    <div class="ka3-header">
-      <div>
-        <div class="ka3-eyebrow">Intrino TwinX Quantum Telemetry Console · Act 3</div>
-        <h4 class="ka3-title">Mini-Kyber Post-Quantum Shield (LWE over 𝔽₉₇, n=8, m=12)</h4>
-        <p class="ka3-sub">Smart Factory Line OH2 Thermal Stream · 3D Spatial Digital Twin Link · 13-min Downtime Impact: ₹75 Lakhs</p>
-      </div>
-      <span id="kyber-act3-downtime-badge" class="ka3-badge">INITIALIZING...</span>
+  <div class="ka3-header">
+    <div>
+      <h4 class="ka3-title">Mini-Kyber Post-Quantum Telemetry Console (𝔽₉₇, n=8, m=12)</h4>
+      <p class="ka3-sub">Line OH2 Digital Twin Stream · 13-min Downtime Cost: ₹75 Lakhs</p>
     </div>
+    <span id="kyber-act3-downtime-badge" class="ka3-badge">INITIALIZING</span>
+  </div>
 
-    <div class="ka3-controls">
-      <div>
-        <label for="kyber-act3-msg">Factory Sensor Plaintext (max 19 chars)</label>
-        <input id="kyber-act3-msg" type="text" maxlength="19" value="{escaped_msg}" />
-        <div class="ka3-pills">
-          <button type="button" class="ka3-pill" id="kyber-act3-pill-zero">σ = 0.0 Cracked</button>
-          <button type="button" class="ka3-pill" id="kyber-act3-pill-gold">σ = 1.5 Goldilocks</button>
-          <button type="button" class="ka3-pill" id="kyber-act3-pill-over">σ = 9.0 Overflow</button>
-        </div>
-      </div>
-      <div>
-        <div class="ka3-slider-row">
-          <label for="kyber-act3-sigma" style="margin:0;">LWE Error Noise <span style="text-transform:none;">σ</span></label>
-          <span style="font-size:13px;">
-            <strong id="kyber-act3-sigma-val" style="color:{PALETTE['cyan']};font-size:15px;">1.5</strong>
-            <span style="color:{PALETTE['muted']};font-size:11px;"> / Wall q/4 = 24.25</span>
-          </span>
-        </div>
-        <input id="kyber-act3-sigma" type="range" min="0.0" max="10.0" step="0.1" value="1.5" />
-        <div class="ka3-zone-ticks">
-          <span style="color:{PALETTE['rose']};">0.0 Cracked</span>
-          <span style="color:{PALETTE['emerald']};">0.5–3.5 Goldilocks Safe</span>
-          <span style="color:{PALETTE['amber']};">4.0–10.0 Noise Overflow</span>
-        </div>
-        <div id="kyber-act3-zone-caption" style="font-size:12px;margin-top:8px;font-weight:600;"></div>
+  <div class="ka3-controls">
+    <div class="ka3-ctrl-col">
+      <label for="kyber-act3-msg">Factory Sensor Plaintext (max 19 chars)</label>
+      <input id="kyber-act3-msg" type="text" maxlength="19" value="{escaped_msg}" />
+      <div class="ka3-pills">
+        <button type="button" class="ka3-pill" id="kyber-act3-pill-zero">σ = 0.0 Cracked</button>
+        <button type="button" class="ka3-pill" id="kyber-act3-pill-gold">σ = 1.5 Goldilocks</button>
+        <button type="button" class="ka3-pill" id="kyber-act3-pill-over">σ = 9.0 Overflow</button>
       </div>
     </div>
-
-    <div class="ka3-grid">
-      <div class="ka3-card" style="border-color:rgba(34,211,238,0.28);">
-        <div class="ka3-card-top">
-          <span style="color:{PALETTE['cyan']};">1. Factory Sensor (OH2)</span>
-          <span id="kyber-act3-acc-orig" style="color:{PALETTE['cyan']};">100%</span>
-        </div>
-        <div id="kyber-act3-out-orig" class="ka3-payload" style="color:{PALETTE['text']};"></div>
-        <div class="ka3-bar-bg"><div class="ka3-bar-fill" style="width:100%;background:{PALETTE['cyan']};"></div></div>
-        <div id="kyber-act3-meta-orig" class="ka3-meta"></div>
+    <div class="ka3-ctrl-col">
+      <div class="ka3-slider-row">
+        <label for="kyber-act3-sigma" style="margin:0;">LWE Error Noise <span style="text-transform:none;">σ</span></label>
+        <span class="ka3-num" style="font-size:13px;">
+          <strong id="kyber-act3-sigma-val" style="color:{PALETTE['cyan']};font-size:14px;">1.5</strong>
+          <span style="color:{PALETTE['muted']};font-size:11px;"> / Wall q/4 = 24.25</span>
+        </span>
       </div>
-
-      <div id="kyber-act3-card-legit" class="ka3-card">
-        <div class="ka3-card-top">
-          <span style="color:{PALETTE['emerald']};">2. Cloud 3D Twin Receiver</span>
-          <span id="kyber-act3-acc-legit"></span>
-        </div>
-        <div id="kyber-act3-out-legit" class="ka3-payload"></div>
-        <div class="ka3-bar-bg"><div id="kyber-act3-bar-legit" class="ka3-bar-fill"></div></div>
-        <div id="kyber-act3-meta-legit" class="ka3-meta"></div>
+      <input id="kyber-act3-sigma" type="range" min="0.0" max="10.0" step="0.1" value="1.5" />
+      <div class="ka3-zone-ticks">
+        <span style="color:{PALETTE['rose']};">0.0 Cracked</span>
+        <span style="color:{PALETTE['emerald']};">0.5–3.5 Goldilocks</span>
+        <span style="color:{PALETTE['amber']};">4.0–10.0 Overflow</span>
       </div>
+      <div id="kyber-act3-zone-caption" style="font-size:12px;margin-top:8px;font-weight:500;"></div>
+    </div>
+  </div>
 
-      <div id="kyber-act3-card-atk" class="ka3-card">
-        <div class="ka3-card-top">
-          <span style="color:{PALETTE['rose']};">3. Attacker (𝔽₉₇ Gauss-Elim)</span>
-          <span id="kyber-act3-acc-atk"></span>
-        </div>
-        <div id="kyber-act3-out-atk" class="ka3-payload"></div>
-        <div class="ka3-bar-bg"><div id="kyber-act3-bar-atk" class="ka3-bar-fill"></div></div>
-        <div id="kyber-act3-meta-atk" class="ka3-meta"></div>
+  <div class="ka3-grid">
+    <div class="ka3-card">
+      <div class="ka3-card-top">
+        <span style="color:{PALETTE['cyan']};">01 · Factory Sensor (OH2)</span>
+        <span id="kyber-act3-acc-orig" class="ka3-num" style="color:{PALETTE['cyan']};">100%</span>
       </div>
+      <div id="kyber-act3-out-orig" class="ka3-payload" style="color:{PALETTE['text']};"></div>
+      <div class="ka3-bar-bg"><div class="ka3-bar-fill" style="width:100%;background:{PALETTE['cyan']};"></div></div>
+      <div id="kyber-act3-meta-orig" class="ka3-meta"></div>
     </div>
 
-    <div class="ka3-footer">
-      <span id="kyber-act3-vec-s"></span>
-      <span id="kyber-act3-vec-shat"></span>
-      <span id="kyber-act3-max-delta"></span>
+    <div id="kyber-act3-card-legit" class="ka3-card">
+      <div class="ka3-card-top">
+        <span style="color:{PALETTE['emerald']};">02 · Cloud 3D Twin Receiver</span>
+        <span id="kyber-act3-acc-legit" class="ka3-num"></span>
+      </div>
+      <div id="kyber-act3-out-legit" class="ka3-payload"></div>
+      <div class="ka3-bar-bg"><div id="kyber-act3-bar-legit" class="ka3-bar-fill"></div></div>
+      <div id="kyber-act3-meta-legit" class="ka3-meta"></div>
     </div>
+
+    <div id="kyber-act3-card-atk" class="ka3-card">
+      <div class="ka3-card-top">
+        <span style="color:{PALETTE['rose']};">03 · Attacker (<span style="text-transform:none;">𝔽₉₇</span> Gauss-Elim)</span>
+        <span id="kyber-act3-acc-atk" class="ka3-num"></span>
+      </div>
+      <div id="kyber-act3-out-atk" class="ka3-payload"></div>
+      <div class="ka3-bar-bg"><div id="kyber-act3-bar-atk" class="ka3-bar-fill"></div></div>
+      <div id="kyber-act3-meta-atk" class="ka3-meta"></div>
+    </div>
+  </div>
+
+  <div class="ka3-footer">
+    <span id="kyber-act3-vec-s"></span>
+    <span id="kyber-act3-vec-shat"></span>
+    <span id="kyber-act3-max-delta"></span>
   </div>
 
   <script>
@@ -723,49 +725,43 @@ def build_mini_kyber_encryptor_html(sweep_data: dict | None = None) -> HTML:
       maxDeltaEl.textContent = "Max |Δ| = " + res.maxDelta + " / 24.25";
 
       if (sigma === 0) {{
-        zoneCapEl.textContent = "Zone 1: Zero Noise — Gaussian Elimination solves A·s ≡ t (mod 97) cleanly!";
+        zoneCapEl.textContent = "Zone 1: Zero Noise — Gaussian Elimination solves A·s ≡ t (mod 97) cleanly.";
         zoneCapEl.style.color = "{PALETTE['rose']}";
         sigmaValEl.style.color = "{PALETTE['rose']}";
-        badgeEl.textContent = "▲ BREACHED · ₹75L EXPOSURE";
-        badgeEl.style.background = "rgba(244,63,94,0.16)";
+        badgeEl.textContent = "BREACHED · ₹75L EXPOSURE";
+        badgeEl.style.background = "rgba(229,83,75,0.14)";
         badgeEl.style.color = "{PALETTE['rose']}";
         badgeEl.style.borderColor = "{PALETTE['rose']}";
-        cardLegit.style.borderColor = "rgba(16,185,129,0.28)";
         barLegit.style.background = "{PALETTE['emerald']}";
         accLegit.style.color = "{PALETTE['emerald']}";
-        cardAtk.style.borderColor = "rgba(244,63,94,0.65)";
         barAtk.style.background = "{PALETTE['rose']}";
         accAtk.style.color = "{PALETTE['rose']}";
         outAtk.style.color = "{PALETTE['rose']}";
         outLegit.style.color = "{PALETTE['text']}";
       }} else if (res.legitBer === 0 && res.atkBer > 0.25) {{
-        zoneCapEl.textContent = "Zone 2: Goldilocks — Twin reads 100% clean; attacker sees random noise!";
+        zoneCapEl.textContent = "Zone 2: Goldilocks — Twin reads 100% clean; attacker sees random noise.";
         zoneCapEl.style.color = "{PALETTE['emerald']}";
         sigmaValEl.style.color = "{PALETTE['emerald']}";
-        badgeEl.textContent = "● SECURE — ₹75L DOWNTIME PREVENTED";
-        badgeEl.style.background = "rgba(16,185,129,0.16)";
+        badgeEl.textContent = "SECURE · ₹75L DOWNTIME PREVENTED";
+        badgeEl.style.background = "rgba(63,185,80,0.14)";
         badgeEl.style.color = "{PALETTE['emerald']}";
         badgeEl.style.borderColor = "{PALETTE['emerald']}";
-        cardLegit.style.borderColor = "rgba(16,185,129,0.65)";
         barLegit.style.background = "{PALETTE['emerald']}";
         accLegit.style.color = "{PALETTE['emerald']}";
-        cardAtk.style.borderColor = "rgba(148,163,184,0.22)";
         barAtk.style.background = "{PALETTE['muted']}";
         accAtk.style.color = "{PALETTE['muted']}";
         outAtk.style.color = "{PALETTE['muted']}";
         outLegit.style.color = "{PALETTE['emerald']}";
       }} else {{
-        zoneCapEl.textContent = "Zone 3: Noise Overflow — |Δ| crossed ±q/4 wall, corrupting Twin telemetry!";
+        zoneCapEl.textContent = "Zone 3: Noise Overflow — |Δ| crossed ±q/4 wall, corrupting Twin telemetry.";
         zoneCapEl.style.color = "{PALETTE['amber']}";
         sigmaValEl.style.color = "{PALETTE['amber']}";
-        badgeEl.textContent = "▲ LINK CORRUPTED · ALERT LOST";
-        badgeEl.style.background = "rgba(245,158,11,0.16)";
+        badgeEl.textContent = "CORRUPTED · ALERT LOST";
+        badgeEl.style.background = "rgba(224,168,59,0.14)";
         badgeEl.style.color = "{PALETTE['amber']}";
         badgeEl.style.borderColor = "{PALETTE['amber']}";
-        cardLegit.style.borderColor = "rgba(245,158,11,0.65)";
         barLegit.style.background = "{PALETTE['amber']}";
         accLegit.style.color = "{PALETTE['amber']}";
-        cardAtk.style.borderColor = "rgba(148,163,184,0.18)";
         barAtk.style.background = "{PALETTE['muted']}";
         accAtk.style.color = "{PALETTE['muted']}";
         outAtk.style.color = "{PALETTE['muted']}";
@@ -912,7 +908,7 @@ def build_qft_showdown_figure(showdown_data: dict) -> go.Figure:
         "xanchor": "right",
         "yanchor": "top",
         "showarrow": False,
-        "bgcolor": "#0a0f1f",
+        "bgcolor": PALETTE["bg_card"],
         "bordercolor": PALETTE["rose"],
         "borderwidth": 1,
         "borderpad": 6,
@@ -939,7 +935,7 @@ def build_qft_showdown_figure(showdown_data: dict) -> go.Figure:
             "xanchor": "right",
             "yanchor": "top",
             "showarrow": False,
-            "bgcolor": "#0a0f1f",
+            "bgcolor": PALETTE["bg_card"],
             "bordercolor": col,
             "borderwidth": 1,
             "borderpad": 6,
@@ -996,8 +992,8 @@ def build_qft_showdown_figure(showdown_data: dict) -> go.Figure:
                 "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -1035,8 +1031,8 @@ def build_qft_showdown_figure(showdown_data: dict) -> go.Figure:
                 "yanchor": "top",
                 "pad": {"t": 8, "b": 8},
                 "ticklen": 4,
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(148, 163, 184, 0.24)",
+                "bgcolor": PALETTE["bg_panel"],
+                "bordercolor": "rgba(255, 255, 255, 0.14)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "LWE Phase Noise: ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -1098,9 +1094,9 @@ def build_act3_act4_live_widget() -> widgets.VBox:
         fig.update_yaxes(title_text="Noise Δⱼ", range=[-(q_val // 2) - 3, (q_val // 2) + 3])
 
         card_html = f"""
-        <div style="background:#0a0f1f;border:1px solid {zone_col};
-                    border-radius:12px;padding:12px 16px;margin-bottom:8px;
-                    font-family:Inter,system-ui,sans-serif;color:{PALETTE['text']};">
+        <div style="background:{PALETTE['bg_card']};border:1px solid {zone_col};
+                    border-radius:6px;padding:12px 16px;margin-bottom:8px;
+                    font-family:'IBM Plex Sans',system-ui,sans-serif;color:{PALETTE['text']};">
           <div style="font-weight:700;color:{zone_col};margin-bottom:6px;">{html_lib.escape(zone_txt)}</div>
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;">
             <div><b>Plaintext:</b> <code>{html_lib.escape(demo['plaintext'])}</code></div>

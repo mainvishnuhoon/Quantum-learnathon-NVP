@@ -147,7 +147,7 @@ def build_2d_lattice_scrambler_figure(
             y=pts[:, 1].tolist(),
             mode="markers",
             name="Lattice Points (Invariant)",
-            marker={"size": 6, "color": "rgba(148, 163, 184, 0.45)"},
+            marker={"size": 6, "color": "rgba(139, 146, 158, 0.42)"},
             showlegend=False,
             hovertemplate="Lattice (%{x:.1f}, %{y:.1f})<extra></extra>",
         ),
@@ -206,7 +206,7 @@ def build_2d_lattice_scrambler_figure(
         b = snap["bad_basis"]
         px, py = _parallelogram_xy(b)
         is_good = snap["s"] == 0
-        poly_fill = "rgba(34, 211, 238, 0.14)" if is_good else "rgba(244, 63, 94, 0.14)"
+        poly_fill = "rgba(91, 164, 245, 0.12)" if is_good else "rgba(229, 83, 75, 0.12)"
         poly_line = PALETTE["cyan"] if is_good else PALETTE["rose"]
         babai_color = PALETTE["emerald"] if snap["succeeded"] else PALETTE["rose"]
         babai_dash = "solid" if snap["succeeded"] else "dash"
@@ -295,9 +295,9 @@ def build_2d_lattice_scrambler_figure(
                     "borderwidth": 1,
                     "bordercolor": PALETTE["grid"],
                     "steps": [
-                        {"range": [0.0, 0.25], "color": "rgba(244, 63, 94, 0.18)"},
-                        {"range": [0.25, 0.70], "color": "rgba(245, 158, 11, 0.18)"},
-                        {"range": [0.70, 1.0], "color": "rgba(16, 185, 129, 0.18)"},
+                        {"range": [0.0, 0.25], "color": "rgba(229, 83, 75, 0.16)"},
+                        {"range": [0.25, 0.70], "color": "rgba(224, 168, 59, 0.16)"},
+                        {"range": [0.70, 1.0], "color": "rgba(63, 185, 80, 0.16)"},
                     ],
                     "threshold": {
                         "line": {"color": PALETTE["cyan"], "width": 2},
@@ -358,8 +358,8 @@ def build_2d_lattice_scrambler_figure(
                 "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -397,8 +397,8 @@ def build_2d_lattice_scrambler_figure(
                 "yanchor": "top",
                 "pad": {"t": 8, "b": 8},
                 "ticklen": 4,
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(148, 163, 184, 0.24)",
+                "bgcolor": PALETTE["bg_panel"],
+                "bordercolor": "rgba(255, 255, 255, 0.14)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "Unimodular Scramble Level: ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -462,7 +462,7 @@ def build_3d_svp_lattice_figure(scramble_level: int = 2) -> go.Figure:
                 y=g_box[1],
                 z=g_box[2],
                 mode="lines",
-                line={"color": "rgba(34, 211, 238, 0.45)", "width": 2},
+                line={"color": "rgba(91, 164, 245, 0.45)", "width": 2},
                 name="Good Cell",
                 visible=show_good,
             ),
@@ -480,7 +480,7 @@ def build_3d_svp_lattice_figure(scramble_level: int = 2) -> go.Figure:
                 y=b_box[1],
                 z=b_box[2],
                 mode="lines",
-                line={"color": "rgba(244, 63, 94, 0.40)", "width": 2, "dash": "dash"},
+                line={"color": "rgba(229, 83, 75, 0.42)", "width": 2, "dash": "dash"},
                 name="Bad Cell (Same Volume)",
                 visible=show_bad,
             ),
@@ -578,8 +578,8 @@ def build_3d_svp_lattice_figure(scramble_level: int = 2) -> go.Figure:
                 "y": 1.01,
                 "xanchor": "left",
                 "yanchor": "bottom",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -625,7 +625,7 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
             y=lat_pts[:, 1].tolist(),
             mode="markers",
             name="Lattice Points",
-            marker={"size": 5, "color": "rgba(148, 163, 184, 0.42)"},
+            marker={"size": 5, "color": "rgba(139, 146, 158, 0.40)"},
             showlegend=False,
             hoverinfo="skip",
         ),
@@ -662,7 +662,7 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
         px, py = _parallelogram_xy(b2d)
         h_val = float(st["hadamard_ratio"])
         v_color = PALETTE["emerald"] if h_val >= 0.70 else (PALETTE["amber"] if h_val >= 0.30 else PALETTE["rose"])
-        fill_col = "rgba(16, 185, 129, 0.15)" if h_val >= 0.70 else "rgba(244, 63, 94, 0.14)"
+        fill_col = "rgba(63, 185, 80, 0.13)" if h_val >= 0.70 else "rgba(229, 83, 75, 0.12)"
         return [
             go.Scatter(
                 x=px,
@@ -756,8 +756,8 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 "y": -0.19,
                 "xanchor": "left",
                 "yanchor": "top",
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(34, 211, 238, 0.35)",
+                "bgcolor": PALETTE["bg_card"],
+                "bordercolor": "rgba(255, 255, 255, 0.16)",
                 "borderwidth": 1,
                 "font": {"color": PALETTE["text"], "size": 11},
                 "pad": {"r": 8, "t": 4},
@@ -795,8 +795,8 @@ def build_lll_steps_figure(lll_result: dict) -> go.Figure:
                 "yanchor": "top",
                 "pad": {"t": 8, "b": 8},
                 "ticklen": 4,
-                "bgcolor": "#0f172a",
-                "bordercolor": "rgba(148, 163, 184, 0.24)",
+                "bgcolor": PALETTE["bg_panel"],
+                "bordercolor": "rgba(255, 255, 255, 0.14)",
                 "font": {"color": PALETTE["text"], "size": 11},
                 "currentvalue": {"prefix": "LLL Snapshot: ", "font": {"color": PALETTE["cyan"]}},
                 "steps": slider_steps,
@@ -822,7 +822,7 @@ def build_dimension_escalation_figure(esc_data: dict) -> go.Figure:
     fig.add_hrect(
         y0=128.0,
         y1=max(float(classical_ops.max()), 320.0),
-        fillcolor="rgba(16, 185, 129, 0.08)",
+        fillcolor="rgba(63, 185, 80, 0.07)",
         line_width=0,
         annotation_text="Quantum-Safe Zone (≥ 2¹²⁸ Ops)",
         annotation_position="top left",
